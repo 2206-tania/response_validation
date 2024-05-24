@@ -1,0 +1,18 @@
+Input Format :
+    {
+        question : str
+        answer : str
+        currentPage : str
+        languageCode : str
+    }
+Output Format :
+    {
+        
+    }
+Status Codes :
+    I200 : Correct
+    I401 : Invalid GPT Response Format
+    I402 : Invalid GPT Response
+    I403 : Page Not Found
+    I404 : Question is Empty
+    I405 : Answer is Empty
