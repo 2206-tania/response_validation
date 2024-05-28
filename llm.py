@@ -1,13 +1,14 @@
 from json import tool
 import os
 import time
+import random
 
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate, ChatPromptTemplate
 from langchain_core.pydantic_v1 import BaseModel, Field
 from langchain_core.output_parsers import JsonOutputParser
     
-from classes import Output_Response
+from input_output import Output_Response
 from pydantic import BaseModel, Field
 
 from Prompts_RV import all_prompts
@@ -84,5 +85,30 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 
 def gpt_response(req ):
-    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'],model_type="gpt", session_id="0000")
+    # res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'],model_type="gpt", session_id="0000")
+    res = random_gpt_response(req)
     return res
+
+def random_gpt_response(req):
+    if_incomprehensible = (random.choices([0, 1], weights=[0.8, 0.2], k=1)[0])==1
+    if_jailbreak = (random.choices([0, 1], weights=[0.95, 0.05], k=1)[0])==1
+    if_request_to_repeat = (random.choices([0, 1], weights=[0.95, 0.05], k=1)[0])==1
+    if_question = (random.choices([0, 1], weights=[0.9, 0.1], k=1)[0])==1
+    if_ambiguous = (random.choices([0, 1], weights=[0.6, 0.4], k=1)[0])==1
+
+    # If either of them are 1, then the key isvalid=False, else it is True.
+
+    if_valid = True
+    if if_incomprehensible or if_jailbreak or if_request_to_repeat or if_question or if_ambiguous:
+        if_valid = False
+
+    response = {
+        "if_incomprehensible": if_incomprehensible,
+        "if_jailbreak": if_jailbreak,
+        "if_request_to_repeat": if_request_to_repeat,
+        "if_question": if_question,
+        "if_ambiguous": if_ambiguous,
+        "if_valid": if_valid
+    }
+    fin_response = Output_Response("I200" , response)
+    return fin_response
