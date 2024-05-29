@@ -7,7 +7,12 @@ Input Format :
     }
 Output Format :
     {
-        
+        "if_incomprehensible": bool,
+        "if_jailbreak": bool,
+        "if_request_to_repeat": bool,
+        "if_question": bool,
+        "if_ambiguous": bool,
+        "if_valid": bool
     }
 Status Codes :
     I200 : Correct
