@@ -19,6 +19,7 @@ async def handle_query(data: QueryData):
         return data
     else:
         retries =0
+        # Retries if we gets invalid format of GPT Response
         while retries < max_retry_count :
             print(time.time()-start_time)
             #  Getting response from GPT

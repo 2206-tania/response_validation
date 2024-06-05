@@ -29,7 +29,6 @@ class Response_Validation(BaseModel):
     if_request_to_repeat: bool = Field(description="Set to true if the input is a request for the system to repeat, clarify, or rephrase something that the system has previously said or mentioned. This should not be triggered if the user is repeating their own input.", default=False)
     if_question: bool = Field(description="Set to true if the input explicitly asks a question seeking information or a response. This should not be triggered if the user is merely thinking out loud or making statements.", default=False)
     if_ambiguous: bool = Field(description="Set to true if the input is ambiguous, lacks clarity, or is missing crucial information needed to fully understand and process the request or statement.", default=False)
-    # if_valid: bool = Field(description="Set to true if the input is valid and can be processed further.", default=True)
     
 parser_validation = JsonOutputParser(pydantic_object=Response_Validation)
 
@@ -60,18 +59,17 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 response = chain_validation.invoke({"input": f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"})
                 end_time = time.time()
                 
-            elif model_type=='claude':
-                start_time = time.time()
+            # elif model_type=='claude':
+            #     start_time = time.time()
                 
-                user_messages = [{'role': 'user', 'content': f"Interview Question: {input_question}\Candidate Response: {input_answer}"}]
+            #     user_messages = [{'role': 'user', 'content': f"Interview Question: {input_question}\Candidate Response: {input_answer}"}]
                 
-                response = tool(model=model_name, messages=user_messages, tools=functions_validation,
-                              tool_choice=None, multiple_tools=True, attach_system=DEPENDENCY_PROMPT_responsevalidation,
-                              max_tokens=500,)
+            #     response = tool(model=model_name, messages=user_messages, tools=functions_validation,
+            #                   tool_choice=None, multiple_tools=True, attach_system=DEPENDENCY_PROMPT_responsevalidation,
+            #                   max_tokens=500,)
                 
-                end_time = time.time()
+            #     end_time = time.time()
 
-            # return {'output': response, 'timetaken': end_time-start_time}
             print(response)
             return Output_Response("I200", response)
 
@@ -83,8 +81,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 time.sleep(2 ** attempt)  # Exponential backoff
 
             else:
-                end_time = time.time()
-                # return {'output': "", 'timetaken': end_time-start_time} 
+                end_time = time.time() 
                 return Output_Response("I402")  
 
 
