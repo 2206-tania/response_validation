@@ -1,3 +1,4 @@
+Run Command :  nohup uvicorn main:app --host 192.168.56.231 --port 4041
 Input Format :
     {
         question : str
@@ -21,3 +22,46 @@ Status Codes :
     I403 : Page Not Found
     I404 : Question is Empty
     I405 : Answer is Empty
+
+
+Instructions to Run :
+    git clone https://bitbucket-p.shl.systems/scm/~vikash.yadav1/response_validation.git
+    
+    Store api credentials in api_creds.json directory
+    {
+    "api_key":"***************",
+    "model_name" :"************"
+    }
+
+    Venv Based 
+
+    Create a virtual env
+    sudo python3.8 -m venv ../venv
+
+    Install all dependencies 
+    source ./venv/bin/activate
+    sudo ./venv/bin/python3 -m pip install -r requirements.txt 
+
+    Run the following command
+    uvicorn main:app --host 0.0.0.0 --port 2501
+
+    Possible Pages 
+    ['1-startGreeting',
+    '2-iceBreakingIntroduction',
+    '3-roleInformation',
+    '4-educationalBackground.Q1',
+    '4-educationalBackground.Q2', 
+    '4-educationalBackground.Q3', 
+    '4-educationalBackground.Q4', 
+    '5-workExperience.Q1', 
+    '5.2-workExperience.Q2', 
+    '5.2-workExperience.Q3', 
+    '5.2-workExperience.Q4', 
+    '5.2-workExperience.Q5', 
+    '8-screener.Q1', 
+    '8-screener.Q2', 
+    '8-screener.Q3', 
+    '8-screener.Q4', 
+    '8-screener.Q5', 
+    '8-screener.Q6', 
+    '8-screener.Q7']

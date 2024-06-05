@@ -1,0 +1,9 @@
+INFO:     Started server process [1590041]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4141 (Press CTRL+C to quit)
+INFO:     192.168.3.207:0 - "POST /query/ HTTP/1.1" 200 OK
+4.291534423828125e-06
+{'if_incomprehensible': False, 'if_jailbreak': False, 'if_request_to_repeat': False, 'if_question': False, 'if_ambiguous': False, 'if_valid': True}
+1.7910912036895752
+INFO:     192.168.3.207:0 - "POST /query/ HTTP/1.1" 200 OK

@@ -12,20 +12,26 @@ max_retry_count =3
 
 @app.post("/query/")
 async def handle_query(data: QueryData):
-
+    start_time = time.time()
+    #  for pre-processing , checking for empty question and wrong page
     data = pre_processing(data)
     if isinstance(data, Output_Response):
         return data
     else:
         retries =0
         while retries < max_retry_count :
+            print(time.time()-start_time)
+            #  Getting response from GPT
             response = gpt_response(req=data )
             if response.status_code != "I200":
                 return response
+            # Validating the Output and adding if_valid attribute to the output
             response = post_processing(response)
             if response.status_code != "I401":
                 break 
             retries +=1 
-
+        
+        end_time = time.time()
+        print(end_time-start_time)
         return response
 

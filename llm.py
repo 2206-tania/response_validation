@@ -2,6 +2,7 @@ from json import tool
 import os
 import time
 import random
+import json
 
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate, ChatPromptTemplate
@@ -13,8 +14,13 @@ from pydantic import BaseModel, Field
 
 from Prompts_RV import all_prompts
 
-os.environ['OPENAI_API_KEY']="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"
-model_name = 'gpt-4o-2024-05-13'
+
+open_ai_creds_file = open('/api_creds.json')
+open_ai_creds = json.load(open_ai_creds_file)
+
+os.environ['OPENAI_API_KEY']=open_ai_creds["api_key"]
+model_name = open_ai_creds["model_name"]
+#model_name = 'gpt-4-turbo'
 model = ChatOpenAI(temperature=0, model=model_name)
 
 class Response_Validation(BaseModel):
@@ -85,8 +91,8 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 
 def gpt_response(req ):
-    # res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'],model_type="gpt", session_id="0000")
-    res = random_gpt_response(req)
+    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'],model_type="gpt", session_id="0000")
+    # res = random_gpt_response(req)
     return res
 
 def random_gpt_response(req):
