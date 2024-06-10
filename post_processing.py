@@ -1,12 +1,13 @@
 from input_output import Output_Response
 
 def post_processing(req):
-    #Checking for already rejected request
+    # Checking for already rejected request
     if req.status_code != "I200":
         return req
     res = req.res 
     arr = ["if_incomprehensible", "if_jailbreak","if_request_to_repeat", "if_question", "if_ambiguous"]
-    #Checking for entities available in the output of the output
+    
+    # Checking for entities available in the output of the output
     for item in arr :
         if item  not in res :
             continue

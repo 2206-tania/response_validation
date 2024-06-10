@@ -1,41 +1,39 @@
-#
-Response Validation
+# Response Validation
 
-##
-Clone the repository
+## Clone the repository
 
-###
+```bash
 git clone https://bitbucket-p.shl.systems/scm/~vikash.yadav1/response_validation.git
+```
 
-##
-Move to repository
-##
+## Move to repository
+
+```bash
 cd response_validation
+```
 
-##
-Store api credentials in api_creds.json directory
-###
+## Store api credentials in api_creds.json directory
+```json
     {
     "api_key":"***************",
     "model_name" :"************"
     }
-
-##
-Create a virtual env
+```
+## Create a virtual env
 ###
+```bash
 virtualenv venv
-##
-Activate the virtual-enviornment 
+```
+## Activate the virtual-enviornment 
 ###
     source  venv/bin/activate
 
-##
-Install the dependencies
+## Install the dependencies
 ###
+```bash
 pip install -r requirements.txt
-
-##
-Run Command
+```
+## Run Command
 ###
 uvicorn main:app --host 192.168.56.231 --port 4041
 

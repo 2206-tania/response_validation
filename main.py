@@ -1,4 +1,5 @@
-from input_output import Output_Response, QueryData
+from input_output import Output_Response
+from pydantic import BaseModel
 from fastapi import FastAPI
 from llm import gpt_response
 from post_processing import post_processing
@@ -8,12 +9,16 @@ import time
 
 app = FastAPI()
 max_retry_count =3
-
+class QueryData(BaseModel):
+    languageCode: str
+    question: str
+    answer : str 
+    currentPage : str
 
 @app.post("/query/")
 async def handle_query(data: QueryData):
     start_time = time.time()
-    #  for pre-processing , checking for empty question and wrong page
+    
     data = pre_processing(data)
     if isinstance(data, Output_Response):
         return data
@@ -22,11 +27,9 @@ async def handle_query(data: QueryData):
         # Retries if we gets invalid format of GPT Response
         while retries < max_retry_count :
             print(time.time()-start_time)
-            #  Getting response from GPT
             response = gpt_response(req=data )
             if response.status_code != "I200":
                 return response
-            # Validating the Output and adding if_valid attribute to the output
             response = post_processing(response)
             if response.status_code != "I401":
                 break 
