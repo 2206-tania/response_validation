@@ -4,8 +4,8 @@ from fastapi import FastAPI
 from llm import gpt_response
 from post_processing import post_processing
 from pre_processiong import pre_processing
-import random
 import time
+
 
 app = FastAPI()
 max_retry_count =3

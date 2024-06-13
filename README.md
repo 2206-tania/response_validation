@@ -69,23 +69,23 @@ Status Codes :
     I404 : Question is Empty
     I405 : Answer is Empty
 
-    Possible Pages 
-    ['1-startGreeting',
-    '2-iceBreakingIntroduction',
-    '3-roleInformation',
-    '4-educationalBackground.Q1',
-    '4-educationalBackground.Q2', 
-    '4-educationalBackground.Q3', 
-    '4-educationalBackground.Q4', 
-    '5-workExperience.Q1', 
-    '5.2-workExperience.Q2', 
-    '5.2-workExperience.Q3', 
-    '5.2-workExperience.Q4', 
-    '5.2-workExperience.Q5', 
-    '8-screener.Q1', 
-    '8-screener.Q2', 
-    '8-screener.Q3', 
-    '8-screener.Q4', 
-    '8-screener.Q5', 
-    '8-screener.Q6', 
-    '8-screener.Q7']
+##
+Possible Pages 
+###
+    ['candidateName',
+    'referralName',
+    'candidateCity',
+    'candidateHobbies',
+    'candidateQualification',
+    'higherEducation',
+    'previousOrganization',
+    'previousTenure',
+    'reasonForLeaving',
+    'previousSalary',
+    'candidateDocuments',
+    'rolePreference',
+    'rotationalShift',
+    'willingToRelocate',
+    'officePresence',
+    'salaryExpectation',
+    'joiningDate']

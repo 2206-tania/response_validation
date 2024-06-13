@@ -8,6 +8,7 @@ from Prompts_RV import all_prompts
 from constants import chain_validation
 from constants import model_name
 from constants import functions_validation
+from constants import pages_mapping
 
 
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
@@ -64,7 +65,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 
 def gpt_response(req):
-    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'],model_type="gpt", session_id="0000")
+    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[pages_mapping[req.currentPage]]['Prompt'],model_type="gpt", session_id="0000")
     # res = random_gpt_response(req)
     return res
 
