@@ -35,7 +35,7 @@ pip install -r requirements.txt
 ```
 ## Run Command
 ###
-uvicorn main:app --host 192.168.56.231 --port 4041
+uvicorn main:app --host 0.0.0.0 --port 4041
 
 
 

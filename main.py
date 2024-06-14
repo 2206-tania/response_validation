@@ -14,8 +14,10 @@ class QueryData(BaseModel):
     question: str
     answer : str 
     currentPage : str
+    
 
-@app.post("/query/")
+
+@app.post("/query")
 async def handle_query(data: QueryData):
     start_time = time.time()
     
@@ -39,3 +41,7 @@ async def handle_query(data: QueryData):
         print(end_time-start_time)
         return response
 
+
+@app.get("/")
+async def dummygetreq():
+    return {"connectionStatus": "Connected"}

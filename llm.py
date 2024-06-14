@@ -6,10 +6,13 @@ from input_output import Output_Response
 
 from Prompts_RV import all_prompts
 from constants import chain_validation
-from constants import model_name
 from constants import functions_validation
 from constants import pages_mapping
-
+from constants import prompt_validation
+from constants import model
+from constants import parser_validation
+from constants import model_type
+model_type_config = model_type
 
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
@@ -29,13 +32,28 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
     for attempt in range(max_retries):
 
         try:
-            
-            if model_type == 'gpt':
+            if model_type == "azure":
+                start_time = time.time()
+                input_text = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"
+                prompt = prompt_validation.format(input=input_text)
+                response = model.chat.completions.create(
+                    model="gpt-4o",
+                    messages=[
+                                {"role": "system", "content": f"{prompt}\n"},
+                                {"role": "user", "content": f"Input\n\n   {input_text}\n\nOutput\n\n"}
+                            ]
+                )
+                output_text = response.choices[0].message.content.strip()
+                response = parser_validation.parse(output_text)
+                end_time = time.time()
+                print(response)
+                return Output_Response("I200", response)
+            elif model_type == 'gpt' :
 
                 start_time = time.time()
                 response = chain_validation.invoke({"input": f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"})
                 end_time = time.time()
-                
+            
             # elif model_type=='claude':
             #     start_time = time.time()
                 
@@ -65,7 +83,8 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 
 def gpt_response(req):
-    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[pages_mapping[req.currentPage]]['Prompt'],model_type="gpt", session_id="0000")
+    model_type = model_type_config
+    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[pages_mapping[req.currentPage]]['Prompt'], session_id="0000", model_type =model_type)
     # res = random_gpt_response(req)
     return res
 
