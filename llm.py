@@ -4,10 +4,9 @@ import random
     
 from input_output import Output_Response
 
-from Prompts_RV import all_prompts
+from Prompts_RV_New import all_prompts
 from constants import chain_validation
 from constants import functions_validation
-from constants import pages_mapping
 from constants import prompt_validation
 from constants import model
 from constants import parser_validation
@@ -53,17 +52,6 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 start_time = time.time()
                 response = chain_validation.invoke({"input": f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"})
                 end_time = time.time()
-            
-            # elif model_type=='claude':
-            #     start_time = time.time()
-                
-            #     user_messages = [{'role': 'user', 'content': f"Interview Question: {input_question}\Candidate Response: {input_answer}"}]
-                
-            #     response = tool(model=model_name, messages=user_messages, tools=functions_validation,
-            #                   tool_choice=None, multiple_tools=True, attach_system=DEPENDENCY_PROMPT_responsevalidation,
-            #                   max_tokens=500,)
-                
-            #     end_time = time.time()
 
             print(response)
             return Output_Response("I200", response)
@@ -84,7 +72,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 def gpt_response(req):
     model_type = model_type_config
-    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[pages_mapping[req.currentPage]]['Prompt'], session_id="0000", model_type =model_type)
+    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'], session_id="0000", model_type =model_type)
     # res = random_gpt_response(req)
     return res
 

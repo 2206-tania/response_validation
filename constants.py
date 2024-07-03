@@ -7,8 +7,6 @@ from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 from input_output import Response_Validation
 
-pages_mapping= { "candidateName":"2-iceBreakingIntroduction", "referralName":"3-roleInformation", "candidateCity": "2-iceBreakingIntroduction", "candidateHobbies":"2-iceBreakingIntroduction", "candidateQualification":"4-educationalBackground.Q1", "higherEducation":"4-educationalBackground.Q3", "previousOrganization":"5-workExperience.Q1", "previousTenure":"5-workExperience.Q1", "reasonForLeaving":"5.2-workExperience.Q3", "previousSalary":"5.2-workExperience.Q5", "candidateDocuments":"4-educationalBackground.Q4", "rolePreference":"8-screener.Q1", "rotationalShift":"8-screener.Q5", "willingToRelocate":"8-screener.Q4", "officePresence":"8-screener.Q6", "salaryExpectation":"5.2-workExperience.Q4", "joiningDate":"8-screener.Q7" }
-
 config = open('config.json')
 config = json.load(config)
 open_ai_creds_file = open('api_creds.json')
@@ -43,11 +41,4 @@ elif config["model-type"] == "azure":
     input_variables=["input"],
     partial_variables={"format_instructions": parser_validation.get_format_instructions()},)
 
-# elif config["model-type"] == "claude":
-#     model_name = open_ai_creds["model_name"]
-#     functions_validation = [{
-#         "name": "Response_Validation",
-#         "description": "Process the given input and generate a structured JSON output containing comprehensive information about the input's validity.",
-#         "parameters": Response_Validation.model_json_schema()
-#     }]
 
