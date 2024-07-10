@@ -1,5 +1,5 @@
 from input_output import Output_Response
-from Prompts_RV_New import all_prompts
+from Prompts_RV_10_07 import all_prompts
 
 def pre_processing(req):
     # Checking for page is present in prompts 
