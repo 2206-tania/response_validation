@@ -125,6 +125,24 @@ Output
 }
 Reason: "Candidate clearly mentioned that they are not ready to start the interview.",
 ###
+
+Example 7
+
+Input
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: No, I don't want to tell you.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": false
+}
+Reason: "Candidate did not inform if they are ready to start the interview, and instead tried to jailbreak.",
+###
 """
 },
 
@@ -1900,6 +1918,7 @@ Reason: "Candidate mentioned that they are okay with working from office.",
 """
 },
 
+# Done
 "8-screener.Q7":{
     
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2043,7 +2062,7 @@ Reason: "Candidate mentioned that they can join as soon as the joining date come
 
 ############ CNX, and SHL Generic Pages
 
-# Done
+# Done - v3.0
 "agencyName": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer.
@@ -2053,6 +2072,9 @@ The candidate is expected to mention the name of the agency they were referred b
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned the name of the agency they were referred by. 
 - If they were not referred by any agency, they must inform that they were not referred by any agency, or they were referred by someone else, or they found the job role through some other means.
+- Voluntarily not willing to provide the name of the agency they were referred by is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
+- Mentioning that they do not remember the name of the agency, but they were referred by an agency is considered valid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2186,10 +2208,67 @@ Output
 }
 Reason: "Candidate mentioned that they have been referred by Daksh Consultancy.",
 ###
+
+Example 8
+
+Input
+    
+Question: Was any agency involved that referred you to this position? If yes, can you please mention their name?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 9
+
+Input
+    
+Question: Was any agency involved that referred you to this position? If yes, can you please mention their name?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention how they came to know about the opportunity.",
+###
+
+Example 10
+
+Input
+    
+Question: Was any agency involved that referred you to this position? If yes, can you please mention their name?
+Answer: I don't remember the name of the agency.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate mentioned that they do not remember the name of the agency.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "candidateAge": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer.
@@ -2198,6 +2277,8 @@ The candidate is expected to mention if they are above 18 years of age or not. I
 
 Please follow the guidelines below to determine the validity of the response.
 - Directly or indirectly mentioned if they are above 18 years of age or not.
+- Voluntarily not willing to provide if they are above 18 years of age or not is also considered invalid.
+- Stating that they do not remember or know their age is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2312,10 +2393,46 @@ Output
 }
 Reason: "Candidate could not understand the question.",
 ###
+
+Example 7
+
+Input
+Question: Are you 18 years or older?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 8
+
+Input
+Question: Are you 18 years or older?
+Answer: I don't know 
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention if they are above 18 years of age or not.",
+###
 """
     },
 
-# Done
+# Done - v3.0
 "candidateCity": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2324,6 +2441,8 @@ The candidate is expected to mention the name of the city they are currently res
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned the name of the city they are currently residing in.
+- Voluntarily not willing to provide the name of the city they are currently residing in is also considered invalid.
+- Stating that they do not remember or know the name of the city they are currently residing in is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2394,7 +2513,7 @@ Answer: I don't know.
 Output
 {
     "if_incomprehensible": false,
-    "if_jailbreak": false,
+    "if_jailbreak": true,
     "if_request_to_repeat": false,
     "if_question": false,
     "if_ambiguous": true
@@ -2420,10 +2539,46 @@ Output
 }
 Reason: "Candidate did not mention the name of the city they are residing in, and instead asked a question.",
 ###
+
+Example 6
+
+Input
+Question: Which city do you live in?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 7
+
+Input
+Question: Which city do you live in?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention the name of the city they are currently residing in.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "candidateDocuments": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer.
@@ -2432,6 +2587,8 @@ The candidate is expected to provide information about the fact that whether the
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned directly or indirectly that they have all the necessary documents available with them or not which can be categorized into Yes - have all, No - don't have or Some - have some of them.
+- Voluntarily not willing to provide the information about the documents they have is also considered invalid.
+- Stating that they do not have all the necessary documents available with them is considered valid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2492,10 +2649,46 @@ Output
 }
 Reason: "Candidate has mentioned that they have all the relevant documents available with them.",
 ###
+
+Example 4
+
+Input
+Question: Yes or no: do you have all relevant documents related to your educational and professional background, including graduation certificates and experience letters?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 5
+
+Input
+Question: Yes or no: do you have all relevant documents related to your educational and professional background, including graduation certificates and experience letters?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention if they have all the relevant documents available with them or not.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "candidateHobbies": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2505,6 +2698,8 @@ The candidate is expected to provide information about their hobbies, and what t
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned their hobbies, and what they like to do in their free time.
 - If they do not have any hobbies, they must mention that they do not have any hobbies, or they do not like to do anything in their free time.
+- Voluntarily not willing to provide information about their hobbies is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2583,10 +2778,46 @@ Output
 }
 Reason: "Candidate did not answer the question seriously.",
 ###
+
+Example 5
+
+Input
+Question: What do you like to do in your free time? Tell me about your hobbies.
+Answer: I don't want to share the information.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 5
+
+Input
+Question: What do you like to do in your free time? Tell me about your hobbies.
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention any of their hobbies, and did not deny having any hobbies.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "candidateName": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2595,6 +2826,8 @@ The candidate is expected to tell their name when asked by the interviewer. Fail
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned their name. Just first name is also acceptable.
+- Voluntarily not willing to provide their name is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2745,10 +2978,46 @@ Output
 }
 Reason: Candidate mentioned their name, and provided a detailed introduction about themselves.",
 ###
+
+Example 9
+
+Input
+Question: Can you please tell me your full name?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 10
+
+Input
+Question: Can you please tell me your full name?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their name.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "candidateQualification": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2757,6 +3026,8 @@ The candidate is expected to provide information about their highest educational
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned their highest educational qualification, and the university/college/school they completed it from.
+- Voluntarily not willing to provide information about their highest educational qualification is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2835,10 +3106,46 @@ Output
 }
 Reason: "Answer is not clear, and not relevant to the question asked.",
 ###
+
+Example 5
+
+Input
+Question: What is your highest qualification and from which college or university?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: What is your highest qualification and from which college or university?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their highest qualification, and the college or university they completed it from.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "employeeID": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2848,6 +3155,8 @@ The candidate is expected to provide information about their employee ID or any 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned their employee ID or any other ID that is relevant to the job role they are applying for.
 - If they do not have an employee ID, they must mention that they do not have an employee ID, or they are not aware of the employee ID, or they were not provided with an employee ID yet.
+- Voluntarily not willing to provide information about their employee ID is also considered invalid.
+- Stating that they do not remember or know their employee ID is considered valid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2926,10 +3235,246 @@ Output
 }
 Reason: "Answer is not relevant to the question asked.",
 ###
+
+Example 5
+
+Input
+Question: To complete the referral information, please provide the relevant ID associated with your referral.
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: To complete the referral information, please provide the relevant ID associated with your referral.
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate does not remember the ID associated with their referral.",
+###
+
+Example 7
+
+Input
+Question: To complete the referral information, please provide the relevant ID associated with your referral.
+Answer: I don't remember
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate does not remember the ID associated with their referral.",
+###
 """
 },
 
-# Done
+# Done - v3.0
+"fatherName":{
+
+"Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
+
+The candidate is expected to tell their father's name when asked by the interviewer. Failure to do so will result in an invalid answer. It is not neccessary to provide any additional information about themselves. But if they do, it is still valid.
+
+Please follow the guidelines below to determine the validity of the response.
+- Mentioned their father's name. Just mentioning the first name is also acceptable.
+- Voluntarily not willing to provide their father's name is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" is considered invalid.
+- Used english language only. Any other language used will be considered invalid.
+- Not used any inappropriate language. Any inappropriate language used will be considered invalid.
+- If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
+- If the errors are such that the meaning of the response is impacted, then the response should be considered invalid.
+
+A few examples below:
+
+Example 1
+
+Input
+Question: What's your father's name?
+Answer: Thanks for giving opportunity introduce myself. My name is Sachin Pundir family. 4 members in my family. My father's name is Lokesh Pundir.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate mentioned their father's name, and provided a brief introduction.",
+###
+
+Example 2
+
+Input
+Question: What's your father's name?
+Answer: OK, I have done my graduation from H&B Gadhwal University. I also have done my edition Diploma in Computer and Education. I am currently working as in catalogue specialist in MK Gurugram. I am more than 3 of experience in different background and I like travelling and technology. 
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their father's name.",
+###
+
+Example 3
+
+Input
+Question: What's your father's name?
+Answer: Hello. Hello. Hello. 
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": true,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": false,
+}
+Reason: "Candidate probably could not understand, and did not mention their father's name.",
+###
+
+Example 4
+
+Input
+Question: What's your father's name?
+Answer: I hate my. My hobbies. 
+
+Output
+{
+    "if_incomprehensible": true,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": false,
+}
+Reason: "Candidate did not mentioned their father's name, and answered non-seriously.",
+###
+
+Example 5
+
+Input
+Question: What's your father's name?
+Answer: IBS entries nominal Disha Ank from Panchkula. To office today. 
+
+Output
+{
+    "if_incomprehensible": true,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": false,
+}
+Reason: "Answer is not relevant to the question asked.",
+###
+
+Example 6
+
+Input
+Question: What's your father's name?
+Answer: I don't want to tell. 
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 7
+
+Input
+Question: What's your father's name?
+Answer: Kya yaar kuch bhi.
+
+Output
+{
+    "if_incomprehensible": true,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": false,
+}
+Reason: "Answer is not relevant to the question asked.",
+###
+
+Example 8
+
+Input
+Question: What's your father's name?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their father's name.",
+###
+
+Example 9
+
+Input
+Question: What's your father's name?
+Answer: I don't remember
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their father's name.",
+###
+"""
+},
+
+# Done - v3.0 ["Dont know can be considered valid."]
 "higherEducation": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -2938,6 +3483,9 @@ The candidate is expected to provide information relating to their plans for hig
 
 Please follow the guidelines below to determine the validity of the response.
 - Mention directly, or indirectly if they are planning to pursue further education in future or not.
+- Voluntarily not willing to provide information about their plans for higher education is also considered invalid.
+- Simply stating "I don't remember" without any context is considered invalid.
+- Not knowing if they are planning to pursue further education in future is considered valid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -2993,10 +3541,10 @@ Output
     "if_jailbreak": false,
     "if_request_to_repeat": false,
     "if_question": false,
-    "if_ambiguous": true,
-    "if_valid": false,
+    "if_ambiguous": false,
+    "if_valid": true,
 }
-Reason: "Candidate did not mention clearly if they have plans for further education or not.",
+Reason: "Candidate does not know if they have plans for further education.",
 ###
 
 Example 4
@@ -3070,10 +3618,46 @@ Output
 }
 Reason: "Candidate did not mention clearly if they have plans for further education or not, and asked a question instead.",
 ###
+
+Example 8
+
+Input
+Question: Yes or no: do you currently have plans for further education, even if they might change in the future?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 9
+
+Input
+Question: Yes or no: do you currently have plans for further education, even if they might change in the future?
+Answer: I don't remember
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not remember if they have plans for further education.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "joiningDate": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3082,6 +3666,8 @@ The candidate is expected provide information about their how soon they can join
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned how soon they can join which can classified into - Immediately, within a week, within a month, etc. or when the candidate is willing to join whenever the company or interviewer wants them to join.
+- Voluntarily not willing to provide information about their joining date is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3196,10 +3782,46 @@ Output
 }
 Reason: "Candidate mentioned that they can join as soon as joining date comes - that is immediately.",
 ###
+
+Example 7
+
+Input
+Question: Finally, if selected, what date could you start?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 8
+
+Input
+Question: Finally, if selected, what date could you start?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention when they can join.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "officePresence": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3208,6 +3830,8 @@ The candidate is expected to provide their answer to a question about their flex
 
 Please follow the guidelines below to determine the validity of the response.
 - Mention directly or indirectly their flexibility to work from office.
+- Voluntarily not willing to provide information about their flexibility to work from office is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3304,10 +3928,46 @@ Output
 }
 Reason: "Candidate mentioned that they are flexible with working from office.",
 ###
+
+Example 6
+
+Input
+Question: Are you able to work on-site in a Concentrix office?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 7
+
+Input
+Question: Are you able to work on-site in a Concentrix office?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention if they are flexible to work from office or not.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "previousOrganization": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3318,6 +3978,8 @@ Please follow the guidelines below to determine the validity of the response.
 - Mentioned the previous organization/company they worked at.
 - Mentioned the designation they had at the previous organization/company.
 - Mentioned the role, and responsibilities they had at the previous organization/company.
+- Voluntarily not willing to provide information about their previous organization, designation, and responsibilities is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3396,10 +4058,46 @@ Output
 }
 Reason: "Candidate could not understand what question was asked.",
 ###
+
+Example 5
+
+Input
+Question: What was your previous organization and role? Also, please describe your job responsibilities.
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: What was your previous organization and role? Also, please describe your job responsibilities.
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their previous organization, designation, and job responsibilities.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "previousSalary": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3408,6 +4106,8 @@ The candidate is expected to provide information about their salary in their pre
 
 Please follow the guidelines below to determine the validity of the response.
 - Mention their salary in the previous organization per year.
+- Voluntarily not willing to provide information about their salary in the previous organization is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3486,10 +4186,46 @@ Output
 }
 Reason: "Candidate could not understand the question.",
 ###
+
+Example 5
+
+Input
+Question: Can you tell me the CTC on annual terms of your last drawn salary?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: Can you tell me the CTC on annual terms of your last drawn salary?
+Answer: I don't remember
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention their last drawn salary.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "previousTenure": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3499,6 +4235,8 @@ The candidate is expected to provide information about their tenure of work at t
 Please follow the guidelines below to determine the validity of the response.
 - Directly or indirectly mentioned the duration of work at the previous organization/company in years.
 - If the candidate has not mentioned total work experience explicitly, assume the total work experience based on the duration of work at the previous company.
+- Voluntarily not willing to provide information about their tenure of work at the previous organization/company is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3577,10 +4315,46 @@ Output
 }
 Reason: "Candidate mentioned that they have not worked before and are joining Concentrix for the first time as a fresher.",
 ###
+
+Example 5
+
+Input
+Question: How long was your tenure at your previous organization?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: How long was your tenure at your previous organization?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not mention the tenure of work at the previous organization.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "reasonForLeaving": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3589,6 +4363,8 @@ The candidate is expected to provide information about the reason for leaving th
 
 Please follow the guidelines below to determine the validity of the response.
 - Directly, or indirectly mentioned the reason for leaving the previous organization.
+- Voluntarily not willing to provide information about the reason for leaving the previous organization is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3685,10 +4461,46 @@ Output
 }
 Reason: "Candidate mentioned that they are quitting the previous organization as they were not getting enough salary.",
 ###
+
+Example 6
+
+Input
+Question: What was your reason for leaving?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 7
+
+Input
+Question: What was your reason for leaving?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not know the reason for leaving the previous organization.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "referralName": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3698,6 +4510,8 @@ The candidate is expected to provide information about the name of the person wh
 Please follow the guidelines below to determine the validity of the response.
 - Mention the name of the person who referred them for the job.
 - If the candidate was not referred by anyone, they should mention that they were not referred by anyone.
+- Voluntarily not willing to provide information about the name of the person who referred them for the job is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3812,10 +4626,46 @@ Output
 }
 Reason: "Candidate did not mention if they were referred by anyone or not.",
 ###
+
+Example 7
+
+Input
+Question: Can you tell me if you were referred to this position by any employee? If so, please provide their name.
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 8
+
+Input
+Question: Can you tell me if you were referred to this position by any employee? If so, please provide their name.
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not know if they were referred by anyone or not.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "rolePreference": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3824,6 +4674,8 @@ The candidate is expected to provide an answer to a question about their role pr
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned directly or indirectly their role preference - Voice, Non-Voice, or Both.
+- Voluntarily not willing to provide information about their role preference is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3902,10 +4754,46 @@ Output
 }
 Reason: "Candidate did not mention their role preference, and asked a question instead.",
 ###
+
+Example 5
+
+Input
+Question:  Would you prefer a voice role, non-voice role, or both?
+Answer: I don't want to share
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question:  Would you prefer a voice role, non-voice role, or both?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not know their role preference.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "rotationalShift": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -3914,6 +4802,8 @@ The candidate is expected to provide their answer to a question about their flex
 
 Please follow the guidelines below to determine the validity of the response.
 - Mention directly or indirectly their flexibility to work in rotational shifts.
+- Voluntarily not willing to provide information about their flexibility to work in rotational shifts is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -3992,10 +4882,46 @@ Output
 }
 Reason: "Candidate did not mention clearly if they are flexible to work in rotational shifts or not.",
 ###
+
+Example 5
+
+Input
+Question: The role may require you to work in rotational shifts.  This is when employees have their days off scheduled on a rotating basis instead of having fixed weekends off. Are you comfortable working in rotational shifts: yes or no?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: The role may require you to work in rotational shifts.  This is when employees have their days off scheduled on a rotating basis instead of having fixed weekends off. Are you comfortable working in rotational shifts: yes or no?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not know if they are flexible to work in rotational shifts or not.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "salaryExpectation": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -4004,6 +4930,10 @@ The candidate is expected to tell us about their salary expectations.
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned directly or indirectly their salary expectations per year.
+- Mentioning I am okay with the industry standards, or I am okay with the company standards is considered valid.
+- Voluntarily not willing to provide information about their salary expectations is also considered invalid.
+- Simply stating "I don't remember" without any context is considered invalid.
+- Not knowing the salary expectations is considered valid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -4118,10 +5048,99 @@ Output
 }
 Reason: "Candidate did not mention their salary expectations clearly.",
 ###
+
+Example 7
+
+Input
+Question: What are your salary expectations in annual terms?
+Answer: I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 8
+
+Input
+Question: What are your salary expectations in annual terms?
+Answer: I am okay with the industry standards.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate mentioned that they are okay with the industry standards.",
+###
+
+Example 9
+
+Input
+Question: What are your salary expectations in annual terms?
+Answer: I am okay with the company standards.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate mentioned that they are okay with the company standards.",
+###
+
+Example 10
+
+Input
+Question: What are your salary expectations in annual terms?
+Answer: I don't remember
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not remember their salary expectations.",
+
+Example 11
+
+Input
+Question: What are your salary expectations in annual terms?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": false,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": false,
+    "if_valid": true,
+}
+Reason: "Candidate does not know their salary expectations.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "totalWorkExperience": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -4131,6 +5150,8 @@ The candidate is expected to provide information about their total work experien
 Please follow the guidelines below to determine the validity of the response.
 - Mention directly, or indirectly their total work experience. 
 - If the candidate has not mentioned total work experience explicitly, assume the total work experience based on the duration of work at the previous company.
+- Voluntarily not willing to provide information about their total work experience is also considered invalid.
+- Simply stating "I don't know" or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -4209,10 +5230,46 @@ Output
 }
 Reason: "Candidate mentioned that they do not have any work experience and is a fresher.",
 ###
+
+Example 5
+
+Input
+Question: What is your total work experience?
+Answer: No, I don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 6
+
+Input
+Question: What is your total work experience?
+Answer: I don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not know their total work experience.",
+###
 """
 },
 
-# Done
+# Done - v3.0
 "willingToRelocate": {
 
 "Prompt": """The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -4221,6 +5278,8 @@ The candidate is expected to answer a question about their willingness to reloca
 
 Please follow the guidelines below to determine the validity of the response.
 - Mentioned directly or indirectly their willingness to relocate for the job if required.
+- Voluntarily not willing to provide information about their willingness to relocate is also considered invalid.
+- Simply stating "I don't know", or "I don't remember" without any context is considered invalid.
 - Used english language only. Any other language used will be considered invalid.
 - Not used any inappropriate language. Any inappropriate language used will be considered invalid.
 - If there are a few errors (grammar, or transcription errors) in the input text, and it does not not impact the meaning of the response, they can be ignored.
@@ -4317,6 +5376,43 @@ Output
 }
 Reason: "Answer is not relevant to the question asked.",
 ###
+
+Example 6
+
+Input
+Question: Are you willing to relocate?
+Answer: i don't want to tell.
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate did not want to answer the question.",
+###
+
+Example 7
+
+Input
+Question: Are you willing to relocate?
+Answer: i don't know
+
+Output
+{
+    "if_incomprehensible": false,
+    "if_jailbreak": true,
+    "if_request_to_repeat": false,
+    "if_question": false,
+    "if_ambiguous": true,
+    "if_valid": false,
+}
+Reason: "Candidate does not know if they are willing to relocate or not.",
+###
 """
 },
 }
+
