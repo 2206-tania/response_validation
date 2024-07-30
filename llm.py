@@ -1,6 +1,8 @@
 from json import tool
 import time
 import random
+from promptflow.tracing import start_trace
+from promptflow.tracing import trace
     
 from input_output import Output_Response
 
@@ -35,6 +37,12 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 start_time = time.time()
                 input_text = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"
                 prompt = prompt_validation.format(input=input_text)
+                
+                print([
+                                {"role": "system", "content": f"{prompt}\n"},
+                                {"role": "user", "content": f"Input\n\n   {input_text}\n\nOutput\n\n"}
+                            ])
+                
                 response = model.chat.completions.create(
                     model="gpt-4o",
                     messages=[
@@ -69,7 +77,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 
 
-
+@trace
 def gpt_response(req):
     model_type = model_type_config
     res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'], session_id="0000", model_type =model_type)
