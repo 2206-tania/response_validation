@@ -33,8 +33,9 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
         try:
             if model_type == "azure":
                 start_time = time.time()
-                input_text = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"
-                prompt = prompt_validation.format(input=input_text)
+                system_prompt = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}"
+                input_text = f"Interview Question: {input_question}\Candidate Response: {input_answer}"
+                prompt = prompt_validation.format(input=system_prompt)
                 response = model.chat.completions.create(
                     model="gpt-4o",
                     messages=[
