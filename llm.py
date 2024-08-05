@@ -13,6 +13,7 @@ from constants import parser_validation
 from constants import model_type
 model_type_config = model_type
 
+# @observe()
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
 
@@ -33,14 +34,14 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
         try:
             if model_type == "azure":
                 start_time = time.time()
-                system_prompt = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}"
-                input_text = f"Interview Question: {input_question}\Candidate Response: {input_answer}"
-                prompt = prompt_validation.format(input=system_prompt)
+                system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
+                system_prompt = prompt_validation.format(input=system_input)
+                user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
                 response = model.chat.completions.create(
                     model="gpt-4o",
                     messages=[
-                                {"role": "system", "content": f"{prompt}\n"},
-                                {"role": "user", "content": f"Input\n\n   {input_text}\n\nOutput\n\n"}
+                                {"role": "system", "content": f"{system_prompt}\n"},
+                                {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
                             ]
                 )
                 output_text = response.choices[0].message.content.strip()
@@ -67,8 +68,6 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
             else:
                 end_time = time.time() 
                 return Output_Response("I402")  
-
-
 
 
 def gpt_response(req):
