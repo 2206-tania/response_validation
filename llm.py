@@ -1,19 +1,20 @@
-from json import tool
 import time
 import random
-    
+import requests
+import json
+import os 
+from dotenv import dotenv_values
 from input_output import Output_Response
 
 from Prompts_RV import all_prompts
 from constants import chain_validation
-from constants import functions_validation
 from constants import prompt_validation
-from constants import model
 from constants import parser_validation
 from constants import model_type
 model_type_config = model_type
 
-# @observe()
+env_vars = dotenv_values(".env")
+
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
 
@@ -37,18 +38,37 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
                 system_prompt = prompt_validation.format(input=system_input)
                 user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
-                response = model.chat.completions.create(
-                    model="gpt-4o",
-                    messages=[
+                Ocp_Apim_Subscription_Key =  env_vars.get('Ocp-Apim-Subscription-Key')
+                azure_url =  env_vars.get("azure_open_ai_url_for_api_m")
+                
+                api_version = env_vars.get("api-version")
+                deployment_name =  env_vars.get("deployment-name")
+                model_name =  env_vars.get("model")
+               
+                headers = {
+                    "Content-Type": "application/json",
+                    "Ocp-Apim-Subscription-Key": Ocp_Apim_Subscription_Key,
+                    "Ocp-Apim-Trace": "true"
+                }
+                params = {
+                    "api-version": api_version,
+                    "deployment-name": deployment_name,
+                }
+                body = {
+                    "model":model_name,
+                    "messages":[
                                 {"role": "system", "content": f"{system_prompt}\n"},
                                 {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
                             ]
-                )
-                output_text = response.choices[0].message.content.strip()
+                }
+                tp_output = requests.post(azure_url, headers=headers, params=params, data=json.dumps(body))
+                output_text = json.loads(tp_output.text)["choices"][0]["message"]["content"].strip()
                 response = parser_validation.parse(output_text)
                 end_time = time.time()
                 print(response)
                 return Output_Response("I200", response)
+            
+            
             elif model_type == 'gpt' :
 
                 start_time = time.time()
@@ -68,7 +88,6 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
             else:
                 end_time = time.time() 
                 return Output_Response("I402")  
-
 
 def gpt_response(req):
     model_type = model_type_config

@@ -1,7 +1,5 @@
 import os
 import json
-from openai import AzureOpenAI
-
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
@@ -13,7 +11,6 @@ open_ai_creds_file = open('api_creds.json')
 open_ai_creds = json.load(open_ai_creds_file)
 
 chain_validation = None
-functions_validation = None
 prompt_validation = None
 parser_validation = None
 model= None
@@ -30,10 +27,6 @@ if config["model-type"] == "gpt":
     partial_variables={"format_instructions": parser_validation.get_format_instructions()},)
     chain_validation = prompt_validation | model | parser_validation
 elif config["model-type"] == "azure":
-    azure_endpoint=open_ai_creds["endpoint"]
-    api_key = open_ai_creds["api_key"]
-    api_version = open_ai_creds["api_version"]
-    model = AzureOpenAI(azure_endpoint = azure_endpoint ,api_key = api_key,api_version = api_version)
     parser_validation = JsonOutputParser(pydantic_object=Response_Validation)
     
     prompt_validation = PromptTemplate(
