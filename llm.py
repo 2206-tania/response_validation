@@ -3,6 +3,8 @@ import time
 import random
 from promptflow.tracing import start_trace
 from promptflow.tracing import trace
+
+from langfuse.decorators import observe, langfuse_context
     
 from input_output import Output_Response
 
@@ -15,6 +17,7 @@ from constants import parser_validation
 from constants import model_type
 model_type_config = model_type
 
+# @observe()
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
 
@@ -76,8 +79,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
                 return Output_Response("I402")  
 
 
-
-@trace
+@observe()
 def gpt_response(req):
     model_type = model_type_config
     res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'], session_id="0000", model_type =model_type)
