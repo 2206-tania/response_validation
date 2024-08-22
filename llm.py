@@ -13,8 +13,29 @@ from constants import parser_validation
 from constants import model_type
 model_type_config = model_type
 
-# @observe()
-def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='gpt'):
+import mlflow
+
+mlflow.set_tracking_uri("https://labs.shl.com/ai-experiments-tracking/")
+
+mlflow.set_experiment("Response-Validation-Tracing")
+
+@mlflow.trace
+def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer,):
+    system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
+    system_prompt = prompt_validation.format(input=system_input)
+    user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
+    response = model.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+                    {"role": "system", "content": f"{system_prompt}\n"},
+                    {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
+                ]
+    )
+    output_text = response.choices[0].message.content.strip()
+    response = parser_validation.parse(output_text)
+    return response 
+
+def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='azure'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
 
     Args:
@@ -34,20 +55,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
         try:
             if model_type == "azure":
                 start_time = time.time()
-                system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
-                system_prompt = prompt_validation.format(input=system_input)
-                user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
-                response = model.chat.completions.create(
-                    model="gpt-4o",
-                    messages=[
-                                {"role": "system", "content": f"{system_prompt}\n"},
-                                {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
-                            ]
-                )
-                output_text = response.choices[0].message.content.strip()
-                response = parser_validation.parse(output_text)
-                end_time = time.time()
-                print(response)
+                response = get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question , input_answer)
                 return Output_Response("I200", response)
             elif model_type == 'gpt' :
 
