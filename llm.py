@@ -11,6 +11,20 @@ from constants import prompt_validation
 from constants import model
 from constants import parser_validation
 from constants import model_type
+import os 
+
+from dotenv import load_dotenv
+
+
+from langsmith.wrappers import wrap_openai
+from langsmith import traceable
+from langchain import hub
+
+load_dotenv()
+os.environ["LANGCHAIN_TRACING_V2"] = "true" 
+os.environ["LANGCHAIN_API_KEY"] = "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"
+os.environ["LANGCHAIN_PROJECT"] = "response_validation"
+
 model_type_config = model_type
 
 import mlflow
@@ -19,7 +33,11 @@ mlflow.set_tracking_uri("https://labs.shl.com/ai-experiments-tracking/")
 
 mlflow.set_experiment("Response-Validation-Tracing")
 
-@mlflow.trace
+# @mlflow.trace
+model = wrap_openai(model)
+prompt = hub.pull("yadavikash7171/ice_breaking")
+print((prompt))
+@traceable
 def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer,):
     system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
     system_prompt = prompt_validation.format(input=system_input)
