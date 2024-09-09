@@ -12,7 +12,6 @@ from constants import model
 from constants import parser_validation
 from constants import model_type
 import os 
-
 from dotenv import load_dotenv
 
 
@@ -23,7 +22,7 @@ from langchain import hub
 load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "true" 
 os.environ["LANGCHAIN_API_KEY"] = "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"
-os.environ["LANGCHAIN_PROJECT"] = "response_validation"
+os.environ["LANGCHAIN_PROJECT"] = "friday_session"
 
 model_type_config = model_type
 
@@ -36,22 +35,41 @@ mlflow.set_experiment("Response-Validation-Tracing")
 # @mlflow.trace
 model = wrap_openai(model)
 prompt = hub.pull("yadavikash7171/ice_breaking")
-print((prompt))
+
+pro = prompt.invoke({"question":"asd","answer":"Asd" })
+
+index =0
+for message in pro.messages:
+    index += 1
+    if index == 1:
+        system_msg = message.content
+    else :
+        user_msg = message.content 
+
 @traceable
-def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer,):
+def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer):
     system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
     system_prompt = prompt_validation.format(input=system_input)
     user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
+
+    # response = model.chat.completions.create(
+    #     model="gpt-4o",
+    #     messages=[
+    #                 {"role": "system", "content": f"{system_prompt}\n"},
+    #                 {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
+    #             ]
+    # )
     response = model.chat.completions.create(
         model="gpt-4o",
         messages=[
-                    {"role": "system", "content": f"{system_prompt}\n"},
-                    {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
+                    {"role": "system", "content": system_msg},
+                    {"role": "user", "content": user_msg}
                 ]
     )
     output_text = response.choices[0].message.content.strip()
     response = parser_validation.parse(output_text)
     return response 
+
 
 def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='azure'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page

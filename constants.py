@@ -1,7 +1,7 @@
 import os
 import json
 from openai import AzureOpenAI
-
+    
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
