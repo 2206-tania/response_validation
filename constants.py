@@ -1,6 +1,6 @@
 import os
 import json
-from openai import AzureOpenAI
+from langchain_openai import AzureChatOpenAI
     
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
@@ -33,7 +33,7 @@ elif config["model-type"] == "azure":
     azure_endpoint=open_ai_creds["endpoint"]
     api_key = open_ai_creds["api_key"]
     api_version = open_ai_creds["api_version"]
-    model = AzureOpenAI(azure_endpoint = azure_endpoint ,api_key = api_key,api_version = api_version)
+    model = AzureChatOpenAI(azure_endpoint = azure_endpoint ,api_key = api_key,api_version = api_version , deployment_name ="gpt-4o")
     parser_validation = JsonOutputParser(pydantic_object=Response_Validation)
     
     prompt_validation = PromptTemplate(

@@ -18,6 +18,9 @@ from dotenv import load_dotenv
 from langsmith.wrappers import wrap_openai
 from langsmith import traceable
 from langchain import hub
+from langchain.prompts import PromptTemplate
+
+from langchain.chains import LLMChain
 
 load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "true" 
@@ -26,32 +29,20 @@ os.environ["LANGCHAIN_PROJECT"] = "friday_session"
 
 model_type_config = model_type
 
-import mlflow
-
-mlflow.set_tracking_uri("https://labs.shl.com/ai-experiments-tracking/")
-
-mlflow.set_experiment("Response-Validation-Tracing")
-
 # @mlflow.trace
-model = wrap_openai(model)
+# model = wrap_openai(model)
 prompt = hub.pull("yadavikash7171/ice_breaking")
 
-pro = prompt.invoke({"question":"asd","answer":"Asd" })
-
-index =0
-for message in pro.messages:
-    index += 1
-    if index == 1:
-        system_msg = message.content
-    else :
-        user_msg = message.content 
-
 @traceable
+def helper (question , answer):
+    chain = prompt | model
+    response = chain.invoke({"question" :"Can you please tell me about yourself","answer" : "hello hello"})
+    return response
+
 def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer):
     system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
     system_prompt = prompt_validation.format(input=system_input)
     user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
-
     # response = model.chat.completions.create(
     #     model="gpt-4o",
     #     messages=[
@@ -59,14 +50,13 @@ def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, inpu
     #                 {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
     #             ]
     # )
-    response = model.chat.completions.create(
-        model="gpt-4o",
-        messages=[
-                    {"role": "system", "content": system_msg},
-                    {"role": "user", "content": user_msg}
-                ]
-    )
-    output_text = response.choices[0].message.content.strip()
+    # output_text = response.choices[0].message.content.strip()
+    
+    response = helper(input_question , input_answer)
+    
+    if isinstance(response, dict):
+        return response
+    output_text = response
     response = parser_validation.parse(output_text)
     return response 
 
@@ -84,7 +74,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
     Returns:
         gpt response : gpt response
     """
-    max_retries = 3
+    max_retries = 1
 
     for attempt in range(max_retries):
 
