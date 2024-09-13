@@ -6,8 +6,6 @@ from input_output import Output_Response
 
 from Prompts_RV import all_prompts
 from constants import chain_validation
-from constants import functions_validation
-from constants import prompt_validation
 from constants import model
 from constants import parser_validation
 from constants import model_type
@@ -15,12 +13,10 @@ import os
 from dotenv import load_dotenv
 
 
-from langsmith.wrappers import wrap_openai
 from langsmith import traceable
 from langchain import hub
-from langchain.prompts import PromptTemplate
+import json
 
-from langchain.chains import LLMChain
 
 load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "true" 
@@ -29,31 +25,57 @@ os.environ["LANGCHAIN_PROJECT"] = "friday_session"
 
 model_type_config = model_type
 
-# @mlflow.trace
-# model = wrap_openai(model)
-prompt = hub.pull("yadavikash7171/ice_breaking")
+prompt = None
+prompts_url_json_path ="/home/vikash.yadav/Response_Validation/langsmith_prompt_url.json"
+with open(prompts_url_json_path, 'r') as file:
+    prompts_url = json.load(file)
+    
+all_pages = []
+for page in prompts_url:
+    all_pages.append(page)
+
+
+def get_all_prompts(all_pages):
+    all_prompts = {}
+    for page in all_pages :
+        prompt_url = get_prompt_url(page)
+        current_page_prompt  = hub.pull(prompt_url)
+        all_prompts[page] = current_page_prompt
+    return all_prompts
+
+def get_prompt_url(page_name):
+    return prompts_url[page_name]
+    
+all_prompts = get_all_prompts(all_pages)
 
 @traceable
-def helper (question , answer):
+def call_llm (question , answer):
     chain = prompt | model
-    response = chain.invoke({"question" :"Can you please tell me about yourself","answer" : "hello hello"})
+    response = chain.invoke({"question" :question,"answer" : answer})
     return response
 
-def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, input_answer):
-    system_input = f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\n"
-    system_prompt = prompt_validation.format(input=system_input)
-    user_input = f"Interview Question: {input_question}\nCandidate Response: {input_answer}"
-    # response = model.chat.completions.create(
-    #     model="gpt-4o",
-    #     messages=[
-    #                 {"role": "system", "content": f"{system_prompt}\n"},
-    #                 {"role": "user", "content": f"Input\n\n   {user_input}\n\nOutput\n\n"}
-    #             ]
-    # )
-    # output_text = response.choices[0].message.content.strip()
+def parse_response_string(res_str):
+    pre_idx = 0
+    while pre_idx < len(res_str) and res_str[pre_idx]!= "{":
+        pre_idx +=1
+    if pre_idx == len(res_str):
+        return ""
     
-    response = helper(input_question , input_answer)
-    
+    post_idx = len(res_str) -1 
+    while post_idx > pre_idx and res_str[post_idx] !="}":
+        post_idx -= 1
+    if post_idx <= pre_idx :
+        return ""
+    return res_str[pre_idx:post_idx] 
+     
+
+def get_azure_response(page,input_question, input_answer):
+    global prompt 
+    prompt = all_prompts[page]
+    response = call_llm(input_question , input_answer)
+    response = response.content
+    if isinstance(response, str):
+        response = parse_response_string(response)
     if isinstance(response, dict):
         return response
     output_text = response
@@ -61,7 +83,7 @@ def get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question, inpu
     return response 
 
 
-def process_validation_request(input_question, input_answer, session_id, DEPENDENCY_PROMPT_responsevalidation, model_type='azure'):
+def process_validation_request(input_question, input_answer, session_id, page, model_type='azure'):
     """ queries llm model for reponse validation w.r.t. input_question , input_answer , and prompt corresponding to page
 
     Args:
@@ -74,22 +96,21 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
     Returns:
         gpt response : gpt response
     """
-    max_retries = 1
+    max_retries = 3
 
     for attempt in range(max_retries):
 
         try:
             if model_type == "azure":
                 start_time = time.time()
-                response = get_azure_response(DEPENDENCY_PROMPT_responsevalidation,input_question , input_answer)
+                response = get_azure_response(page,input_question , input_answer)
                 return Output_Response("I200", response)
             elif model_type == 'gpt' :
-
+                DEPENDENCY_PROMPT_responsevalidation = all_prompts[page]
                 start_time = time.time()
                 response = chain_validation.invoke({"input": f"System Information: {DEPENDENCY_PROMPT_responsevalidation}\nInterview Question: {input_question}\Candidate Response: {input_answer}"})
                 end_time = time.time()
 
-            print(response)
             return Output_Response("I200", response)
 
         except Exception as e:
@@ -106,7 +127,7 @@ def process_validation_request(input_question, input_answer, session_id, DEPENDE
 
 def gpt_response(req):
     model_type = model_type_config
-    res = process_validation_request(input_question=req.question, input_answer= req.answer, DEPENDENCY_PROMPT_responsevalidation=all_prompts[req.currentPage]['Prompt'], session_id="0000", model_type =model_type)
+    res = process_validation_request(input_question=req.question, input_answer= req.answer, page=req.currentPage, session_id="0000", model_type =model_type)
     # res = random_gpt_response(req)
     return res
 
