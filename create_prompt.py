@@ -2,6 +2,8 @@
 import os 
 from dotenv import load_dotenv
 from langchain import hub
+from langsmith import Client
+
 
 from Prompts_RV import all_prompts
 
@@ -9,7 +11,6 @@ load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "true" 
 os.environ["LANGCHAIN_API_KEY"] = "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"
 os.environ["LANGCHAIN_PROJECT"] = "friday_session"
-
 
 
 
@@ -54,10 +55,10 @@ def get_all_prompts_url(all_pages):
         dict[page] = get_prompt_url(page)
     return dict 
 
-print(get_all_prompts_url(all_pages))
+# print(get_all_prompts_url(all_pages))
 
 
-
-
-
-    
+client = Client()
+# print(client)
+prompts = client.list_prompts()
+print(prompts)
