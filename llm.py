@@ -52,7 +52,13 @@ all_prompts = get_all_prompts(all_pages)
 def call_llm (question , answer):
     chain = prompt | model 
     response = chain.invoke({"question" :question,"answer" : answer})
-    print("rrrr" ,response)
+    response = response.content
+    print("llm response " ,response)
+    if isinstance(response, str):
+        response = parse_response_string(response)
+    if isinstance(response, dict):
+        return response
+    response = parser_validation.parse(response)
     return response
 
 def parse_response_string(res_str):
@@ -74,13 +80,7 @@ def get_azure_response(page,input_question, input_answer):
     global prompt 
     prompt = all_prompts[page]
     response = call_llm(input_question , input_answer)
-    response = response.content
-    if isinstance(response, str):
-        response = parse_response_string(response)
-    if isinstance(response, dict):
-        return response
-    output_text = response
-    response = parser_validation.parse(output_text)
+    
     return response 
 
 
