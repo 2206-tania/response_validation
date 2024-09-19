@@ -50,8 +50,9 @@ all_prompts = get_all_prompts(all_pages)
 
 @traceable
 def call_llm (question , answer):
-    chain = prompt | model
+    chain = prompt | model | parser_validation
     response = chain.invoke({"question" :question,"answer" : answer})
+    print(response)
     return response
 
 def parse_response_string(res_str):
