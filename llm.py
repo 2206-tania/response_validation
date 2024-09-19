@@ -50,9 +50,9 @@ all_prompts = get_all_prompts(all_pages)
 
 @traceable
 def call_llm (question , answer):
-    chain = prompt | model | parser_validation
+    chain = prompt | model 
     response = chain.invoke({"question" :question,"answer" : answer})
-    print(response)
+    print("rrrr" ,response)
     return response
 
 def parse_response_string(res_str):
@@ -97,7 +97,7 @@ def process_validation_request(input_question, input_answer, session_id, page, m
     Returns:
         gpt response : gpt response
     """
-    max_retries = 3
+    max_retries = 1
 
     for attempt in range(max_retries):
 
