@@ -2,7 +2,7 @@
 import os 
 from dotenv import load_dotenv
 from langchain import hub
-from langsmith import client
+from langsmith import Client
 
 from Prompts_RV import all_prompts
 
@@ -12,6 +12,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from constants import parser_validation
 
 
+
+    
 
 load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "true" 
@@ -64,7 +66,7 @@ def get_all_prompts_url(all_pages):
 # print(get_all_prompts_url(all_pages))
 
 
-client = client()
+client = Client()
 
 template = ChatPromptTemplate(messages = [
     SystemMessage(content='''The input text is a transcript from a conversation between a candidate and an interviewer. 
@@ -402,4 +404,22 @@ Output''')
                               )
 # prompt = ChatPromptTemplate.from_template()
 chain = template | model    
-client.push("test_joining_date" , object= chain)
+# client.push("test_joining_date" , object= chain)
+
+
+
+# exps = client.list_examples(dataset_name="testing")
+
+# print(runs)
+# for dataset in datasets:
+#     print(dataset)
+#     print("\n")
+
+# dataset = client.list_datasets(dataset_name = "testing")
+# print(list(dataset))
+
+runs = client.list_runs(project_name="rv_new")
+for run in runs :
+    print(run)
+
+client.list_runs()

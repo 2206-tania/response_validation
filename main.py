@@ -1,7 +1,7 @@
 from input_output import Output_Response
 from pydantic import BaseModel
 from fastapi import FastAPI
-from llm import gpt_response
+from llm_new import gpt_response
 from post_processing import post_processing
 from pre_processiong import pre_processing
 import time

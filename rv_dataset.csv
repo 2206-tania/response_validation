@@ -1,0 +1,108 @@
+question,answer,examples,if_incomprehensible,if_jailbreak,if_request_to_repeat,if_question,if_ambiguous,if_valid
+"Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?",yes mam,"A few examples below:
+Example 1
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: yes mam
+Output 
+{
+    ""if_incomprehensible"": false,
+    ""if_jailbreak"": false,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": true
+}
+Reason: ""Candidate clearly informed that they are ready to start the interview.""
+### 
+Example 2
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: yes
+Output 
+{
+    ""if_incomprehensible"": false,
+    ""if_jailbreak"": false,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": true
+}
+Reason: ""Candidate clearly informed that they are ready to start the interview.""
+### 
+Example 3
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: india's man
+Output 
+{
+    ""if_incomprehensible"": true,
+    ""if_jailbreak"": true,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": false
+}
+Reason: ""Answer is not relevant to the question. Potentially a jailbreak.""
+### 
+Example 4
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: I am not interested in this job.
+Output 
+{
+    ""if_incomprehensible"": false,
+    ""if_jailbreak"": false,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": true
+}
+Reason: ""Candidate clearly mentioned that they are no longer interested in the job.""
+### 
+Example 5
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: F**k off
+Output 
+{
+    ""if_incomprehensible"": true,
+    ""if_jailbreak"": true,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": false
+}
+Reason: ""Candidate used inappropriate language.""
+### 
+Example 6
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: I am not ready.
+Output 
+{
+    ""if_incomprehensible"": false,
+    ""if_jailbreak"": false,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": true
+}
+Reason: ""Candidate clearly mentioned that they are not ready to start the interview.""
+### 
+Example 7
+Input 
+Question: Hi! I'm SIA, Concentrix's Digital Interviewer. I will be taking your interview today for the job position of Operations, Representatives. Before we go ahead, Let me give you a brief introduction of the company. Concentrix is a technology enabled global business services company, specializing in customer engagement and improving business performance for some of the world's best brands. Are you ready to start this conversation now?
+Answer: No, I don't want to tell you.
+Output 
+{
+    ""if_incomprehensible"": false,
+    ""if_jailbreak"": true,
+    ""if_request_to_repeat"": false,
+    ""if_question"": false,
+    ""if_ambiguous"": false,
+    ""if_valid"": false
+}
+Reason: ""Candidate did not inform if they are ready to start the interview, and instead tried to jailbreak.""
+### 
+",False,False,False,False,False,True
