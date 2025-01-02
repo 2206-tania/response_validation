@@ -16,9 +16,7 @@ class QueryData(BaseModel):
     currentPage : str
     
 
-
-@app.post("/query")
-async def handle_query(data: QueryData):
+def handle_query(data: QueryData):
     start_time = time.time()
     
     data = pre_processing(data)
@@ -42,6 +40,5 @@ async def handle_query(data: QueryData):
         return response
 
 
-@app.get("/")
-async def dummygetreq():
+def dummygetreq():
     return {"connectionStatus": "Connected"}
